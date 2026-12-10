@@ -6,19 +6,25 @@ where
 import Advent.Input (getProblemInputAsText)
 import Advent.Parse (Parser, parse)
 import Advent.PuzzleAnswerPair (PuzzleAnswerPair (..))
+import Advent.CommonParsers (linesOf, natural)
 import Data.Text (Text)
-import Text.Megaparsec (takeRest)
+import Data.List (group, sort)
 
-inputParser :: Parser Text
-inputParser = takeRest
+inputParser :: Parser [Int]
+inputParser = linesOf $ fromIntegral <$> natural
 
-part1 :: Text -> String
-part1 _ = error "Day 1, part 1 not solved yet"
+part1 :: [Int] -> String
+part1 ids = show $ a * b * c
+  where
+    counts :: [(Int, Int)]
+    counts = reverse . sort . map (\xs -> (length xs, head xs)) . group . sort $ ids
 
-part2 :: Text -> String
+    (_, a) : (_, b) : (_, c) : _ = counts
+
+part2 :: [Int] -> String
 part2 _ = error "Day 1, part 2 not solved yet"
 
-printResults :: Text -> PuzzleAnswerPair
+printResults :: [Int] -> PuzzleAnswerPair
 printResults input = PuzzleAnswerPair (part1 input, part2 input)
 
 solve :: IO (Either String PuzzleAnswerPair)
