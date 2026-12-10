@@ -13,19 +13,17 @@ import Data.List (group, sort)
 inputParser :: Parser [Int]
 inputParser = linesOf $ fromIntegral <$> natural
 
-part1 :: [Int] -> String
-part1 ids = show $ a * b * c
+printResults :: [Int] -> PuzzleAnswerPair
+printResults ids = PuzzleAnswerPair (part1, part2)
   where
     counts :: [(Int, Int)]
-    counts = reverse . sort . map (\xs -> (length xs, head xs)) . group . sort $ ids
+    counts = sort . map (\xs -> (length xs, head xs)) . group . sort $ ids
 
-    (_, a) : (_, b) : (_, c) : _ = counts
+    (_, a) : (_, b) : (_, c) : _ = reverse counts
+    part1 = show $ a * b * c
 
-part2 :: [Int] -> String
-part2 _ = error "Day 1, part 2 not solved yet"
-
-printResults :: [Int] -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (part1 input, part2 input)
+    (_, x) : (_, y) : (_, z) : _ = counts
+    part2 = show $ x * y * z
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 1
