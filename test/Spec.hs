@@ -1,3 +1,4 @@
+import Control.Exception (evaluate)
 import qualified Data.ByteString.Lazy as LBS
 import System.FilePath ((</>), (<.>), takeBaseName)
 import Data.List (sort)
@@ -21,7 +22,13 @@ goldenTestForProblemPart n solver p = goldenVsString testName outputFile action
   where
     testName = "Part " ++ show p
     outputFile = "outputs" </> "day_" ++ show n </> "part_" ++ show p <.> "txt"
-    action = resultToBS (if p == 1 then fst else snd) <$> solver
+    -- Force the whole answer before tasty-golden sees it. A missing golden
+    -- file is written lazily, so a part that throws (an unsolved stub)
+    -- would otherwise leave an empty golden file behind.
+    action = do
+      bs <- resultToBS (if p == 1 then fst else snd) <$> solver
+      _ <- evaluate (LBS.length bs)
+      pure bs
 
 goldenTestForProblem :: Int -> IO (Either String PuzzleAnswerPair) -> TestTree
 goldenTestForProblem n solver = testGroup groupName tests
