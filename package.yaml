@@ -1,0 +1,54 @@
+name:                advent2026
+version:             0.1.0.0
+github:              "cjlarose/advent-2026"
+license:             BSD-3-Clause
+author:              "Chris LaRose"
+maintainer:          "cjlarose@gmail.com"
+copyright:           "2026 Chris LaRose"
+
+extra-source-files:
+- README.md
+
+description:         Please see the README on GitHub at <https://github.com/cjlarose/advent-2026#readme>
+
+language: GHC2021
+
+dependencies:
+- base >= 4.7 && < 5
+- binary
+- bytestring
+- containers
+- filepath
+- megaparsec
+- monad-loops
+- mtl
+- parser-combinators
+- tasty
+- tasty-golden
+- text
+- vector
+
+library:
+  source-dirs: src
+
+executables:
+  advent2026-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - advent2026
+
+tests:
+  advent2026-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - advent2026

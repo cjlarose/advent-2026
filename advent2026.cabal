@@ -1,0 +1,107 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           advent2026
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/cjlarose/advent-2026#readme>
+homepage:       https://github.com/cjlarose/advent-2026#readme
+bug-reports:    https://github.com/cjlarose/advent-2026/issues
+author:         Chris LaRose
+maintainer:     cjlarose@gmail.com
+copyright:      2026 Chris LaRose
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+
+source-repository head
+  type: git
+  location: https://github.com/cjlarose/advent-2026
+
+library
+  exposed-modules:
+      Advent.BitUtils
+      Advent.CommonParsers
+      Advent.Input
+      Advent.ListUtils
+      Advent.Parse
+      Advent.PuzzleAnswerPair
+      Advent2026.Solve
+  other-modules:
+      Paths_advent2026
+  autogen-modules:
+      Paths_advent2026
+  hs-source-dirs:
+      src
+  build-depends:
+      base >=4.7 && <5
+    , binary
+    , bytestring
+    , containers
+    , filepath
+    , megaparsec
+    , monad-loops
+    , mtl
+    , parser-combinators
+    , tasty
+    , tasty-golden
+    , text
+    , vector
+  default-language: GHC2021
+
+executable advent2026-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_advent2026
+  autogen-modules:
+      Paths_advent2026
+  hs-source-dirs:
+      app
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      advent2026
+    , base >=4.7 && <5
+    , binary
+    , bytestring
+    , containers
+    , filepath
+    , megaparsec
+    , monad-loops
+    , mtl
+    , parser-combinators
+    , tasty
+    , tasty-golden
+    , text
+    , vector
+  default-language: GHC2021
+
+test-suite advent2026-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_advent2026
+  autogen-modules:
+      Paths_advent2026
+  hs-source-dirs:
+      test
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      advent2026
+    , base >=4.7 && <5
+    , binary
+    , bytestring
+    , containers
+    , filepath
+    , megaparsec
+    , monad-loops
+    , mtl
+    , parser-combinators
+    , tasty
+    , tasty-golden
+    , text
+    , vector
+  default-language: GHC2021
