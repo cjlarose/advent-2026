@@ -1,6 +1,7 @@
 .stack-work/
 *~
 .envrc
+.direnv/
 # Puzzle inputs are not redistributable; download them with bin/download_input.sh
 /inputs/*
 !/inputs/.gitkeep

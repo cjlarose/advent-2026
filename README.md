@@ -2,6 +2,14 @@
 
 Solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
+## Development environment
+
+Everything below runs inside the dev shell, which provides GHC, stack, haskell-language-server and curl:
+
+```sh
+nix develop
+```
+
 ## Run a problem
 
 To run the solution for Day 1, execute
