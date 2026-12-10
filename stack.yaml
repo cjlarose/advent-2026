@@ -1,0 +1,11 @@
+snapshot: lts-24.70
+
+packages:
+- .
+
+# GHC comes from the `nix develop` shell (see flake.nix), not from stack
+system-ghc: true
+install-ghc: false
+nix:
+  enable: false
+notify-if-nix-on-path: false
