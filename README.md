@@ -43,12 +43,10 @@ stack test --ta '-p "/Day 1/"'
 
 ## Download problem input
 
-Set the env var `ADVENT_SESSION_COOKIE` to your cookie for `adventofcode.com`. Then execute
+Put your session cookie for `adventofcode.com` (the value of the `session` cookie, without the `session=` prefix) in `~/.config/advent-of-code/session-cookie`. Then execute
 
 ```sh
-export ADVENT_SESSION_COOKIE=session=abcd
 ./bin/download_input.sh 1
 ```
 
-to download the input for Day 1. Inputs are gitignored, since puzzle inputs
-aren't meant to be redistributed.
+to download the input for Day 1. To use a different cookie, set `ADVENT_SESSION_COOKIE` to its value, which takes precedence over the file. Inputs are gitignored, since puzzle inputs aren't meant to be redistributed.

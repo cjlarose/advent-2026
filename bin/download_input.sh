@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 inputs_dir=./inputs
+session_cookie_file="${XDG_CONFIG_HOME:-$HOME/.config}/advent-of-code/session-cookie"
 
 if [[ $# -lt 1 ]]
 then
@@ -8,9 +9,14 @@ then
   exit 1
 fi
 
-if [[ -z $ADVENT_SESSION_COOKIE ]]
+if [[ -n $ADVENT_SESSION_COOKIE ]]
 then
-  echo 'Missing environment variable ADVENT_SESSION_COOKIE' >&2
+  session_cookie=$ADVENT_SESSION_COOKIE
+elif [[ -r $session_cookie_file ]]
+then
+  session_cookie=$(tr -d '[:space:]' < "$session_cookie_file")
+else
+  echo "Set ADVENT_SESSION_COOKIE or put your session cookie in $session_cookie_file" >&2
   exit 1
 fi
 
@@ -20,7 +26,7 @@ for problem_number in "$@"; do
   url='https://adventofcode.com/2026/day/'$problem_number'/input'
   output_filename="$inputs_dir/$problem_number".txt
   if ! curl --silent --show-error --fail "$url" \
-    -H 'Cookie: '"$ADVENT_SESSION_COOKIE" \
+    -H "Cookie: session=$session_cookie" \
     -A 'github.com/cjlarose/advent-2026/blob/main/bin/download_input.sh by cjlarose@gmail.com' \
     -o "$output_filename"
   then
