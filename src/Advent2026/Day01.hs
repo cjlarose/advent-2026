@@ -17,7 +17,7 @@ printResults :: [Int] -> PuzzleAnswerPair
 printResults ids = PuzzleAnswerPair (part1, part2)
   where
     counts :: [(Int, Int)]
-    counts = sort . map (\xs -> (length xs, head xs)) . group . sort $ ids
+    counts = sort . map (\(xs@(x:_)) -> (length xs, x)) . group . sort $ ids
 
     (_, a) : (_, b) : (_, c) : _ = reverse counts
     part1 = show $ a * b * c
