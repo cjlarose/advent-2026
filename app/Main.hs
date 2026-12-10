@@ -20,6 +20,7 @@ main = do
           case result of
             Left err -> hPutStrLn stderr err >> exitFailure
             Right (PuzzleAnswerPair (part1, part2)) -> do
-              let output = part1 ++ "\n" ++ part2
-              putStrLn output
+              -- Print each part on its own, so part 1 still shows while part 2 is a stub
+              putStrLn part1
+              putStrLn part2
     _ -> hPutStrLn stderr "Usage: advent2026-exe problem-number" >> exitFailure
