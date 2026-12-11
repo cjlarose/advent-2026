@@ -53,11 +53,22 @@ squaresOf forest = do
   _ <- if (i1, j1) `Set.member` ts then [j1] else []
   return ((i0, j0), (i0, j1), (i1, j0), (i1, j1))
 
+rotatedSquaresOf :: Forest -> [(Coord, Coord, Coord, Coord)]
+rotatedSquaresOf forest = do
+  let ts = trees forest
+  (ai, aj) <- Set.toList ts
+  (bi, bj) <- Set.toList . Set.filter (\(i', j') -> i' >= ai && j' > aj) $ ts
+  let (ci, cj) = (ai + bj - aj, aj + ai - bi)
+  _ <- if (ci, cj) `Set.member` ts then [(ci, cj)] else []
+  let (di, dj) = (ci + bi - ai, cj + bj - aj)
+  _ <- if (di, dj) `Set.member` ts then [(di, dj)] else []
+  return ((ai, aj), (bi, bj), (ci, cj), (di, dj))
+
 part1 :: Forest -> String
 part1 x = show . length . squaresOf $ x
 
 part2 :: Forest -> String
-part2 _ = error "Day 3, part 2 not solved yet"
+part2 x = show . length . rotatedSquaresOf $ x
 
 printResults :: Forest -> PuzzleAnswerPair
 printResults input = PuzzleAnswerPair (part1 input, part2 input)
