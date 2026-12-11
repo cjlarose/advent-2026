@@ -32,6 +32,7 @@ library
       Advent.PuzzleAnswerPair
       Advent2026.Day01
       Advent2026.Day02
+      Advent2026.Day03
       Advent2026.Solve
   other-modules:
       Paths_advent2026
