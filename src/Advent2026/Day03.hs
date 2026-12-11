@@ -37,11 +37,10 @@ inputParser = fromRows <$> linesOf row
       where
         n = length rows
         m = length r1
-        fromRow :: (Int, [GridSquare]) -> [(Int, Int)]
-        fromRow (i, squares) = map (\(j, _) -> (i, j)) . filter (\(j, p) -> isTree p) . zip [0..] $ squares
-        indexedRows :: [(Int, [GridSquare])]
-        indexedRows = zip [0..] rows
-        coords = Set.fromList $ indexedRows >>= fromRow
+        coords = Set.fromList $ do
+          (i, squares) <- zip [0..] rows
+          (j, cell) <- zip [0..] squares
+          if isTree cell then return (i, j) else []
 
 squaresOf :: Forest -> [(Coord, Coord, Coord, Coord)]
 squaresOf forest = do
