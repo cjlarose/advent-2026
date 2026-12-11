@@ -10,6 +10,7 @@ import Advent.CommonParsers (linesOf)
 import Data.Text (Text)
 import qualified Data.Set as Set
 import Data.Set (Set)
+import Control.Monad (guard)
 import Text.Megaparsec ((<|>), some)
 import Text.Megaparsec.Char (char)
 
@@ -40,7 +41,8 @@ inputParser = fromRows <$> linesOf row
         coords = Set.fromList $ do
           (i, squares) <- zip [0..] rows
           (j, cell) <- zip [0..] squares
-          if isTree cell then return (i, j) else []
+          guard $ isTree cell
+          return (i, j)
 
 squaresOf :: Forest -> [(Coord, Coord, Coord, Coord)]
 squaresOf forest = do
@@ -48,8 +50,8 @@ squaresOf forest = do
   (i0, j0) <- Set.toList ts
   (_, j1) <- Set.toList . Set.filter (\(i', j') -> i' == i0 && j' > j0) $ ts
   let i1 = i0 + j1 - j0
-  _ <- if (i1, j0) `Set.member` ts then [i1] else []
-  _ <- if (i1, j1) `Set.member` ts then [j1] else []
+  guard $ (i1, j0) `Set.member` ts
+  guard $ (i1, j1) `Set.member` ts
   return ((i0, j0), (i0, j1), (i1, j0), (i1, j1))
 
 rotatedSquaresOf :: Forest -> [(Coord, Coord, Coord, Coord)]
@@ -58,9 +60,9 @@ rotatedSquaresOf forest = do
   (ai, aj) <- Set.toList ts
   (bi, bj) <- Set.toList . Set.filter (\(i', j') -> i' >= ai && j' > aj) $ ts
   let (ci, cj) = (ai + bj - aj, aj + ai - bi)
-  _ <- if (ci, cj) `Set.member` ts then [(ci, cj)] else []
+  guard $ (ci, cj) `Set.member` ts
   let (di, dj) = (ci + bi - ai, cj + bj - aj)
-  _ <- if (di, dj) `Set.member` ts then [(di, dj)] else []
+  guard $ (di, dj) `Set.member` ts
   return ((ai, aj), (bi, bj), (ci, cj), (di, dj))
 
 part1 :: Forest -> String
