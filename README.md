@@ -24,7 +24,7 @@ stack run 1
 stack test
 ```
 
-Tests are golden tests: each day that has both a downloaded input in `inputs/`
+Tests are golden tests: each day that has both a downloaded input (see below)
 and a solver in `Advent2026.Solve` is run and compared against
 `outputs/day_N/part_{1,2}.txt`. If a day's golden files don't exist yet, the
 first test run creates them from the current answers, so run the tests once
@@ -49,4 +49,6 @@ Put your session cookie for `adventofcode.com` (the value of the `session` cooki
 ./bin/download_input.sh 1
 ```
 
-to download the input for Day 1. To use a different cookie, set `ADVENT_SESSION_COOKIE` to its value, which takes precedence over the file. Inputs are gitignored, since puzzle inputs aren't meant to be redistributed.
+to download the input for Day 1. To use a different cookie, set `ADVENT_SESSION_COOKIE` to its value, which takes precedence over the file.
+
+Inputs are saved to `$XDG_CACHE_HOME/advent-of-code/2026/` (`~/.cache/advent-of-code/2026/` by default), outside the repo, so every checkout shares one copy and puzzle inputs, which aren't meant to be redistributed, can't be committed. Set `ADVENT_INPUTS_DIR` to use a different directory; the solvers, the tests and the download script all read it. The script skips any day whose input is already downloaded.

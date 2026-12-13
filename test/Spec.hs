@@ -4,10 +4,12 @@ import System.FilePath ((</>), (<.>), takeBaseName)
 import Data.List (sort)
 import Data.Maybe (mapMaybe)
 import Data.Binary.Put (runPut, putCharUtf8, putStringUtf8)
+import System.Directory (doesDirectoryExist)
 import Test.Tasty (defaultMain, TestTree, testGroup)
 import Test.Tasty.Golden (goldenVsString, findByExtension)
 
 import Advent2026.Solve (solverForProblem)
+import Advent.Input (inputsDirectory)
 import Advent.PuzzleAnswerPair (PuzzleAnswerPair(..))
 
 resultToBS :: ((String, String) -> String) -> Either String PuzzleAnswerPair -> LBS.ByteString
@@ -41,7 +43,9 @@ goldenTestForProblem n solver = testGroup groupName tests
 -- get a test, or its error message would be recorded as the expected answer.
 goldenTests :: IO TestTree
 goldenTests = do
-  inputFiles <- findByExtension [".txt"] "inputs"
+  dir <- inputsDirectory
+  hasInputs <- doesDirectoryExist dir
+  inputFiles <- if hasInputs then findByExtension [".txt"] dir else pure []
   let problemNumbers = sort . map (read . takeBaseName) $ inputFiles
       solvers = mapMaybe (\n -> (,) n <$> solverForProblem n) problemNumbers
   return . testGroup "Golden Tests" $ map (uncurry goldenTestForProblem) solvers
