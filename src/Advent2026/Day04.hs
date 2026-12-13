@@ -8,8 +8,8 @@ import Advent.Parse (Parser, parse)
 import Advent.PuzzleAnswerPair (PuzzleAnswerPair (..))
 import Advent.CommonParsers (linesOf)
 import Data.Text (Text)
-import Data.List (find)
-import Data.Maybe (fromJust)
+import Data.List (transpose, nub)
+import Data.Maybe (catMaybes)
 import Text.Megaparsec ((<|>), some)
 import Text.Megaparsec.Char (char)
 
@@ -26,32 +26,25 @@ inputParser = linesOf barcode
 
 type Program = [BarcodeColor]
 
-allPrograms :: [Program]
-allPrograms = programs [[]]
+splits :: Int -> [a] -> [[a]]
+splits n xs = [start] ++ (if length rest <= n then [rest] else splits n rest)
   where
-    choices = [Red, Orange, Yellow, Green, Blue, Violet]
-    programs :: [Program] -> [Program]
-    programs xs = newPatterns ++ programs newPatterns
-      where
-        newPatterns = do
-          prefix <- xs
-          map (\y -> prefix ++ [y]) choices
+    (start, rest) = splitAt n xs
 
-matches :: Program -> Barcode -> Bool
-matches program barcode = all (uncurry satisfy) $ zip (cycle program) barcode
+minimalProgramLength :: Barcode -> Int
+minimalProgramLength barcode = tryLen 1
   where
-    satisfy :: BarcodeColor -> Maybe BarcodeColor -> Bool
-    satisfy x (Just y) = x == y
-    satisfy x Nothing = True
+    satisfiable :: Int -> Bool
+    satisfiable n = all (null . drop 1 . nub . catMaybes) . transpose . splits n $ barcode
 
-minimalMatchingProgram :: Barcode -> Program
-minimalMatchingProgram barcode = fromJust $ find (\p -> p `matches` barcode) allPrograms
+    tryLen :: Int -> Int
+    tryLen len = if satisfiable len then len else tryLen (len + 1)
 
 part1 :: [Barcode] -> String
-part1 = show . sum . map (length . minimalMatchingProgram)
+part1 = show . sum . map minimalProgramLength
 
 part2 :: [Barcode] -> String
-part2 _ = error "Day 4, part 2 not solved yet"
+part2 = show . minimalProgramLength . concat
 
 printResults :: [Barcode] -> PuzzleAnswerPair
 printResults input = PuzzleAnswerPair (part1 input, part2 input)
