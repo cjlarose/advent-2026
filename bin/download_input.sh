@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-inputs_dir=./inputs
+# Inputs are shared by every checkout of the repo. Keep in sync with
+# inputsDirectory in src/Advent/Input.hs.
+inputs_dir="${ADVENT_INPUTS_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/advent-of-code/2026}"
 session_cookie_file="${XDG_CONFIG_HOME:-$HOME/.config}/advent-of-code/session-cookie"
 
 if [[ $# -lt 1 ]]
@@ -23,8 +25,13 @@ fi
 mkdir -p "$inputs_dir"
 
 for problem_number in "$@"; do
-  url='https://adventofcode.com/2026/day/'$problem_number'/input'
   output_filename="$inputs_dir/$problem_number".txt
+  if [[ -s $output_filename ]]
+  then
+    echo "Input for day $problem_number already downloaded: $output_filename" >&2
+    continue
+  fi
+  url='https://adventofcode.com/2026/day/'$problem_number'/input'
   if ! curl --silent --show-error --fail "$url" \
     -H "Cookie: session=$session_cookie" \
     -A 'github.com/cjlarose/advent-2026/blob/main/bin/download_input.sh by cjlarose@gmail.com' \

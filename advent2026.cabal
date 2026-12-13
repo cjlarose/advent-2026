@@ -46,6 +46,7 @@ library
     , binary
     , bytestring
     , containers
+    , directory
     , filepath
     , megaparsec
     , monad-loops
@@ -72,6 +73,7 @@ executable advent2026-exe
     , binary
     , bytestring
     , containers
+    , directory
     , filepath
     , megaparsec
     , monad-loops
@@ -99,6 +101,7 @@ test-suite advent2026-test
     , binary
     , bytestring
     , containers
+    , directory
     , filepath
     , megaparsec
     , monad-loops
