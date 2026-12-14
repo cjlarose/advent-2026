@@ -72,7 +72,7 @@ part2 :: Forest -> String
 part2 x = show . length . rotatedSquaresOf $ x
 
 printResults :: Forest -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (part1 input, part2 input)
+printResults input = PuzzleAnswerPair (Just (part1 input), Just (part2 input))
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 3

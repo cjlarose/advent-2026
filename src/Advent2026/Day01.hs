@@ -14,7 +14,7 @@ inputParser :: Parser [Int]
 inputParser = linesOf $ fromIntegral <$> natural
 
 printResults :: [Int] -> PuzzleAnswerPair
-printResults ids = PuzzleAnswerPair (part1, part2)
+printResults ids = PuzzleAnswerPair (Just part1, Just part2)
   where
     counts :: [(Int, Int)]
     counts = sort . map (\(xs@(x:_)) -> (length xs, x)) . group . sort $ ids

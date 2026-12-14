@@ -47,7 +47,7 @@ part2 :: [Barcode] -> String
 part2 = show . minimalProgramLength . concat
 
 printResults :: [Barcode] -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (part1 input, part2 input)
+printResults input = PuzzleAnswerPair (Just (part1 input), Just (part2 input))
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 4

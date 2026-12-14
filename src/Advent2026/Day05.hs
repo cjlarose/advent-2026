@@ -54,11 +54,8 @@ reachableIn3 ops = Set.fromList reachableValues
 part1 :: [CalculatorOperation] -> String
 part1 ops = show . sum . Set.toList . reachableIn3 $ ops
 
-part2 :: [CalculatorOperation] -> String
-part2 _ = error "Day 5, part 2 not solved yet"
-
 printResults :: [CalculatorOperation] -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (part1 input, part2 input)
+printResults input = PuzzleAnswerPair (Just (part1 input), Nothing)
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 5

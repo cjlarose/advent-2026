@@ -108,6 +108,7 @@ test-suite advent2026-test
     , monad-loops
     , mtl
     , parser-combinators
+    , tagged
     , tasty
     , tasty-golden
     , text
