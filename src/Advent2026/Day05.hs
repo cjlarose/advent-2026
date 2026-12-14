@@ -41,15 +41,8 @@ applyOp x Noop = x
 reachableIn3 :: [CalculatorOperation] -> Set Int
 reachableIn3 ops = Set.fromList reachableValues
   where
-    reachableValues = do
-      let x = 0
-      op0 <- ops
-      let x' = applyOp x op0
-      op1 <- ops
-      let x'' = applyOp x' op1
-      op2 <- ops
-      let x''' = applyOp x'' op2
-      pure x'''
+    step1 x = map (applyOp x) ops
+    reachableValues = [0] >>= step1 >>= step1 >>= step1
 
 part1 :: [CalculatorOperation] -> String
 part1 ops = show . sum . Set.toList . reachableIn3 $ ops
