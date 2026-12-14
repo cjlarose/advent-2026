@@ -20,7 +20,11 @@ main = do
           case result of
             Left err -> hPutStrLn stderr err >> exitFailure
             Right (PuzzleAnswerPair (part1, part2)) -> do
-              -- Print each part on its own, so part 1 still shows while part 2 is a stub
-              putStrLn part1
-              putStrLn part2
+              -- An unsolved part is reported on stderr, so stdout holds only answers
+              printPart 1 part1
+              printPart 2 part2
     _ -> hPutStrLn stderr "Usage: advent2026-exe problem-number" >> exitFailure
+
+printPart :: Int -> Maybe String -> IO ()
+printPart _ (Just answer) = putStrLn answer
+printPart p Nothing = hPutStrLn stderr ("Part " ++ show p ++ " not solved yet")

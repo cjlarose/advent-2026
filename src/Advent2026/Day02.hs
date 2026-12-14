@@ -57,7 +57,7 @@ part2 = show . robotDisplacement . reorderProgram
     reorderProgram xs = bestProgramFrom Red . options $ xs
 
 printResults :: [Waypoint] -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (part1 input, part2 input)
+printResults input = PuzzleAnswerPair (Just (part1 input), Just (part2 input))
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 2
