@@ -38,17 +38,33 @@ applyOp x Octal = read . showOct x $ ""
 applyOp x Bksp = x `div` 10
 applyOp x Noop = x
 
+applyOpWithClamp :: Int -> CalculatorOperation -> Int
+applyOpWithClamp x op = if length (show result) > 4 then x else result
+  where
+    result = applyOp x op
+
 reachableIn3 :: [CalculatorOperation] -> Set Int
 reachableIn3 ops = Set.fromList reachableValues
   where
     step1 x = map (applyOp x) ops
     reachableValues = [0] >>= step1 >>= step1 >>= step1
 
+reachable :: [CalculatorOperation] -> Set Int
+reachable ops = go (iterate step $ Set.singleton 0)
+  where
+    go (x : y : xs) = if x == y then x else go (y : xs)
+    step1 x = map (applyOpWithClamp x) ops
+    step :: Set Int -> Set Int
+    step vals = Set.fromList $ Set.toList vals >>= step1
+
 part1 :: [CalculatorOperation] -> String
 part1 ops = show . sum . Set.toList . reachableIn3 $ ops
 
+part2 :: [CalculatorOperation] -> String
+part2 ops = show . sum . Set.toList . reachable $ ops
+
 printResults :: [CalculatorOperation] -> PuzzleAnswerPair
-printResults input = PuzzleAnswerPair (Just (part1 input), Nothing)
+printResults input = PuzzleAnswerPair (Just (part1 input), Just (part2 input))
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 5
