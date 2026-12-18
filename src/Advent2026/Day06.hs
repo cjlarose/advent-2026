@@ -63,8 +63,72 @@ centerVertex edges = go 0 Map.empty 0
           return x
         newSolved = Map.insert (i, i) corner . Map.insert (i - 1, i) u . Map.insert (i, i -1) v $ solved
 
+-- generate all solutions
+-- pick a corner (4 total)
+--   pick one of the edge pieces (there are two)
+--
+-- should always be 8 solutions
+solutions :: [Edge] -> [Map (Int, Int) Int]
+solutions edges = map (solve (0, 2)) seeds
+  where
+    graph = adjacencyList edges
+    n = puzzleSideLength graph
+    inBounds (i, j) = i >= 0 && i < n && j >= 0 && j < n
+    seeds = do
+      corner <- verticesWithDegree 2 graph
+      next <- graph ! corner
+      return $ Map.fromList [((0, 0), corner), ((0, 1), next)]
+    solve :: (Int, Int) -> Map (Int, Int) Int -> Map (Int, Int) Int
+    solve (i, j) placed = if (i, j) == (n - 1,  n - 1) then newPlaced else solve nextCoord newPlaced
+      where
+        adjacents = filter inBounds [(i - 1, j), (i, j - 1)]
+        satisfiesDegreeConstraint v = if i == 0 then (if j == n - 1 then hasDegree 2 else hasDegree 3) else True
+          where
+            hasDegree k = length (graph ! v) == k
+        (v:[]) = do
+          candidate <- foldl1 intersect . map (\u -> graph ! (placed ! u)) $ adjacents
+          guard $ satisfiesDegreeConstraint candidate
+          guard $ candidate `notElem` (Map.elems placed)
+          return candidate
+        newPlaced = Map.insert (i, j) v placed
+        nextCoord | j == n - 1 = (i + 1, 0)
+                  | otherwise = (i, j + 1)
+
+convertedToCartesian :: Map (Int, Int) Int -> Map (Int, Int) Int
+convertedToCartesian solution = Map.fromList . map (\((i, j), v) -> ((j, n - 1 - i), v)) . Map.toList $ solution
+  where
+    n = floor . sqrt . fromIntegral . Map.size $ solution
+
+translateCartesian :: Map (Int, Int) Int -> Map (Int, Int) Int
+translateCartesian solution = translated
+  where
+    displacement (i, j) (i', j') = (i - i', j - j')
+    locationOfVertex1:[] = Map.keys . Map.filter ((==) 1) $ solution
+    (dx, dy) = displacement (47, 30) locationOfVertex1
+    translate (x, y) = (x + dx, y + dy)
+    translated = Map.fromList . map (\(c, v) -> (translate c, v)) . Map.toList $ solution
+
+correctOrientation :: Map (Int, Int) Int -> Bool
+correctOrientation solution = all (\(v, coord) -> lookup ! v == coord) expected
+  where
+    expected = [(1, (47, 30)), (2, (29, 59)), (3, (56, 35))]
+    lookup = Map.fromList . map (\(coord, v) -> (v, coord)) . Map.toList $ solution
+
+coordsOf2026 :: [Edge] -> (Int, Int)
+coordsOf2026 edges = coord
+  where
+    correctlyOrientedSolution:[] = do
+      solution <- solutions edges
+      let converted = convertedToCartesian solution
+      let translated = translateCartesian converted
+      guard $ correctOrientation translated
+      return translated
+    (coord,_):[] = Map.toList . Map.filter ((==) 2026) $ correctlyOrientedSolution
+
+showCoord (x, y) = show x ++ "," ++ show y
+
 printResults :: [Edge] -> PuzzleAnswerPair
-printResults xs = PuzzleAnswerPair (Just . show . centerVertex $ xs, Nothing)
+printResults xs = PuzzleAnswerPair (Just . show . centerVertex $ xs, Just . showCoord . coordsOf2026 $ xs)
 
 solve :: IO (Either String PuzzleAnswerPair)
 solve = parse inputParser printResults <$> getProblemInputAsText 6
