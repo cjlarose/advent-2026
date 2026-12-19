@@ -36,6 +36,7 @@ library
       Advent2026.Day04
       Advent2026.Day05
       Advent2026.Day06
+      Advent2026.Day07
       Advent2026.Solve
   other-modules:
       Paths_advent2026
